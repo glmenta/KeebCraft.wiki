@@ -1,1 +1,1 @@
-Schema here
+![image](https://github.com/glmenta/KeebCraft/assets/111015201/5ef97786-b3bb-49e5-96f5-1bfc647008f9)
