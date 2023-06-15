@@ -1,1 +1,1 @@
-![image](https://github.com/glmenta/KeebCraft/assets/111015201/15966aed-6c31-498d-9b04-d6285f55549b)
+![image](https://github.com/glmenta/KeebCraft/assets/111015201/5e4e0fb5-23c5-4e98-92e3-85fae85d5c19)
