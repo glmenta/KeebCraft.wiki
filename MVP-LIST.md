@@ -6,11 +6,11 @@
 ###  * 3. Update Keyboard Builds
 ###  * 4. Delete Keyboard Builds
 
-## Components
-###  * 1. Create Components
-###  * 2. Read Components
-###  * 3. Update Components
-###  * 4. Delete Components
+## Parts
+###  * 1. Create Parts
+###  * 2. Read Parts
+###  * 3. Update Parts
+###  * 4. Delete Parts
 
 # Half CRUDs
 
