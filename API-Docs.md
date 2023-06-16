@@ -208,6 +208,8 @@ user's information.
 
 ***
 ## Keeb Builds
+ 
+### View all Keebs
 
 - Request
   - Method: GET
@@ -242,8 +244,6 @@ user's information.
       ]
     }
     ```
- 
-### View all Keebs
 
 ### View a Keeb by its Build ID
 
