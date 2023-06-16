@@ -211,46 +211,34 @@ user's information.
 
 - Request
   - Method: GET
-  - url: /api/songs
+  - url: /api/keebs
   - Body: none
 - Successful Response
   - Status Code: 200
   - Headers:
-    - Content-Tpye: application/json
+    - Content-Type: application/json
   - Body:
     ```json
     {
-      "Songs": [
+      "Keebs": [
         {
           "id": 1,
           "userId": 1,
           "name": "",
-          "artists": "",
-          "genre": "",
-          "description": "",
-          "audio_url": "",
-          "SongImage": {
+          "case": "",
+          "size": "",
+          "keycaps": "",
+          "switches": "",
+          "plate": "",
+          "stabilizers": "",
+          "pcb": "",
+          "keeb_info": "",
+          "KeebImage": {
             "id": 1,
             "img_url": ""
           },
-          "SongCommentsCnt": 5,
-          "SongLikesCnt": 10
+          "keeb_comments": 2,
         },
-        {
-          "id": 2,
-          "userId": 1,
-          "name": "",
-          "artists": "",
-          "genre": "",
-          "description": "",
-          "audio_url": "",
-          "SongImage": {
-            "id": 2,
-            "img_url": ""
-          },
-          "SongCommentsCnt": 5,
-          "SongLikesCnt": 10
-        }
       ]
     }
     ```
