@@ -208,7 +208,7 @@ user's information.
 
 ***
 ## Keeb Builds
- 
+
 ### View all Keebs
 
 - Request
@@ -245,13 +245,356 @@ user's information.
     }
     ```
 
-### View a Keeb by its Build ID
+### View all Keebs created by the Current User
 
-### View all Keebs created by a User through User ID
+- Request
+  - Method: GET
+  - url: /api/keebs/current
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "Keebs": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "",
+          "case": "",
+          "size": "",
+          "keycaps": "",
+          "switches": "",
+          "plate": "",
+          "stabilizers": "",
+          "pcb": "",
+          "keeb_info": "",
+          "KeebImage": {
+            "id": 1,
+            "img_url": ""
+          },
+          "keeb_comments": 2,
+        },
+      ]
+    }
+    ```
+
+### View Keebs by specified User ID
+
+- Request
+  - Method: GET
+  - url: /api/users/:userId/keebs
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "Keebs": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "",
+          "case": "",
+          "size": "",
+          "keycaps": "",
+          "switches": "",
+          "plate": "",
+          "stabilizers": "",
+          "pcb": "",
+          "keeb_info": "",
+          "KeebImage": {
+            "id": 1,
+            "img_url": ""
+          },
+          "keeb_comments": 2,
+        },
+             {
+          "id": 2,
+          "userId": 1,
+          "name": "",
+          "case": "",
+          "size": "",
+          "keycaps": "",
+          "switches": "",
+          "plate": "",
+          "stabilizers": "",
+          "pcb": "",
+          "keeb_info": "",
+          "KeebImage": {
+            "id": 2,
+            "img_url": ""
+          },
+          "keeb_comments": 5,
+        },
+      ]
+    }
+    ```
+- Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "User couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### View a Keeb by its keeb ID
+
+- Request
+  - Method: GET
+  - url: /api/keebs/:buildId
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "",
+          "case": "",
+          "size": "",
+          "keycaps": "",
+          "switches": "",
+          "plate": "",
+          "stabilizers": "",
+          "pcb": "",
+          "keeb_info": "",
+          "KeebImage": {
+            "id": 1,
+            "img_url": ""
+          },
+          "keeb_comments": {[
+            {
+                "id":1,
+                "userId": 3,
+                "buildId": 1,
+                "comment":"",
+                "createdAt":,
+                "updatedAt":
+            },
+                  {
+                "id":1,
+                "userId": 4,
+                "buildId": 1,
+                "comment":"",
+                "createdAt":,
+                "updatedAt":
+            }
+          ]},
+        }
+    }
+    ```
+
+- Error response: Couldn't find a Keeb with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Keeb does not exist",
+      "statusCode": 404
+    }
+    ```
 
 ### Create new Keeb
 
-### Update a Keeb 
+Creates and returns a new Keeb Build
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/keebs/new
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "userId": 1,
+        "name": "",
+        "case": "",
+        "size": "",
+        "keycaps": "",
+        "switches": "",
+        "plate": "",
+        "stabilizers": "",
+        "pcb": "",
+        "keeb_info": "",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "name": "",
+        "case": "",
+        "size": "",
+        "keycaps": "",
+        "switches": "",
+        "plate": "",
+        "stabilizers": "",
+        "pcb": "",
+        "keeb_info": "",
+        "createdAt": "",
+        "updatedAt": ""
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+### Update a Keeb
+
+Updates a keeb build specified by its build ID.
+
+- Require Authentication: true
+- Require proper authorization: Song must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/keebs/:buildId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "name": "",
+        "case": "",
+        "size": "",
+        "keycaps": "",
+        "switches": "",
+        "plate": "",
+        "stabilizers": "",
+        "pcb": "",
+        "keeb_info": "",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "name": "",
+        "case": "",
+        "size": "",
+        "keycaps": "",
+        "switches": "",
+        "plate": "",
+        "stabilizers": "",
+        "pcb": "",
+        "keeb_info": "",
+        "createdAt": "",
+        "updatedAt": ""
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+- Error response: Couldn't find a Keeb with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Keeb does not exist",
+      "statusCode": 404
+    }
+    ```
 
 ### Delete a Keeb
+
+Deletes an existing Keeb Build
+
+- Require Authentication: true
+- Require proper authorization: Keeb must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/keebs/:buildId/delete
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Keeb with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Keeb does not exist",
+      "statusCode": 404
+    }
+    ```
 
