@@ -71,11 +71,6 @@ Returns the information about the current user that is logged in.
       }
     }
     ```
-    {
-      "message": "Forbidden",
-      "statusCode": 403
-    }
-    ```
 
 ### Log In a User
 
