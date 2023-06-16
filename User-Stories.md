@@ -22,7 +22,10 @@
 
 ## Read
 
-### *
+### * On the keeb build's detail page, there should be a section for a build img, build name, parts section that shows all the parts for that keyboard, the user's name that created the build, a description for that build and a comments section.
+### * On the landing page, it should be a list of all the keeb builds in a grid that show all the builds in the app
+### * Each build tile should have a picture of the keeb with the build name below it and the user/builder's username below that.
+### * Clicking on the build tile should navigate a user to that build's detail page
 
 ## Update
 
