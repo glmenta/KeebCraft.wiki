@@ -61,14 +61,20 @@
 
 ### * There should be a button named "Keeb Parts" in the user page that navigates a user to the parts section that contains their created parts.
 ### * There should be a grid tile list of all the existing parts that the user created with an image of the part, the part name, a description and also the part type.
+### * Each part should also have an update and a delete button below their respective tile.
 
 ## Update
 
-### *
+### * Pressing the update button below the part tile in the "Keeb Parts" section should open a pop-up modal with the text "Edit your Part" and it should be similar to the Create A Part modal except with pre-existing values in the input fields.
+### * Any Validation messages must show at the top of each section when a user incorrectly submits data.
+### * When a user successfully submits their edits, the pop-up modal should close and they should see their newly updated part in the parts list. Pressing the close button without editing a part closes the modal and the part's previous details should remain the same.
 
 ## Delete
 
-### *
+### * Pressing the delete button should open a confirmational pop-up modal with the text "Are you sure you want to delete this keeb part?" with a yes and a no button below it.
+### * Pressing the cancel button closes the modal and the part is not deleted.
+### * Pressing the yes button deletes the part and no refresh should be necessary to see the changes.
+### * After a part is deleted, it should be removed from the parts tile and no refresh should be necessary.
 
 # 3. Comments
 
