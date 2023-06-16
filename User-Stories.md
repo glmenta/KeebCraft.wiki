@@ -80,34 +80,48 @@
 
 ## Create
 
-### *
+### * In the keeb build page, users should be able to click a "Comment" button that opens a pop-up modal with the message "What do you think about this keeb?", a text field that allows a user to type their comment and a submit button.
+### * Clicking outside of the modal window will close the pop-up modal and any text inputted should be reset if the submit button was not pressed.
+### * After pressing the submit button, the user should see the their newly created comment without requiring a refresh.
 
 ## Read
 
-### *
-
-## Update
-
-### *
+### * Users should be able to see existing comments in a comments section for keeb builds and an added delete comment button below their comment if they created that comment.
+### * Users should not be able to see the delete button for comments that they did not create.
+### * An authenticated user should be required to see the add a comment button.
 
 ## Delete
 
-### *
+### * Only the owner of the comment and the owner of the song is authorized to delete comment.
+### * Below a comment, if a user owns that comment there should be a delete comment button that opens up a confirmation modal.
+### * The modal should have a text of "Are you sure you want to delete this comment?" with a Yes or No button that allows a user to either delete the 
+comment or to exit the modal.
+### * After deleting the comment, the user should be able to see changes in the song comments section without the need for a refresh.
 
 # 4. Favorites
 
 ## Create
 
-### *
+### * In the keeb build detail page, users should be able to create a new favorites list through a "Add to Favorites!" button.
+### * Clicking the "Add to Favorites" button should open a pop-up modal that shows either a dropdown menu of existing favorite lists that the user created, or if they want to create an entirely new favorites list there should be a section that allows a user to start a new favorites list from that keeb build.
+### * Users that do not have an existing favorites list should see a "You don't have any favorites yet!" with a name input form that allows the user to add that selected keeb build into a newly created favorites list.
+### * Upon successfully creating a new favorites list, the pop-up modal should automatically close and the user should remain in that keeb build's page.
+### * Clicking outside of the modal should close the modal and the user should still be in that keeb build's page and no build should be made.
 
 ## Read
 
-### *
+### * In the user page, there should be a button that navigates a user to a favorites list page that features their list of favorites in a grid tile. Each grid should have a tile for that list of favorites and also a thumbnail image for top-most build in that list.
+### * Clicking the favorites list should open a modal that shows a list of the keeb builds in that list and also clicking the image for each keeb build should navigate the user to that particular keeb build page.
 
 ## Update
 
-### *
+### * In the favorites list page, each favorite list should have an update button below its tile that opens an edit modal that has the text "Edit your Favorites!" and shows a grid tile of all the keeb builds in that list.
+### * In the popup modal, there should be a section for editing the name of the list and also a delete button under each keeb build tile.
+### * There should be a close button that closes the modal and no changes should be made if the user did not update their list.
+### * Pressing the delete button on a favorites list should update that favorite list's keeb builds and should update without refreshing.
 
 ## Delete
 
-### *
+### * In the favorites list page, each favorite list should have a delete button below its tile that opens a confirmational pop-up modal that has the text "Delete this list?" with the text yes and no.
+### * Pressing yes should delete that selected list from the favorites list and the user should be navigated back to their favorite list page and see the changes without refreshing.
+### * Pressing no should close the modal and no changes should have been made to that particular list.
