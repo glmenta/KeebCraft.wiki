@@ -680,7 +680,7 @@ Deletes an existing Keeb Build
 
 - Request
   - Method: GET
-  - url: /api/parts/:partId
+  - url: /api/parts/:typeId
   - Body: none
 - Successful Response
   - Status Code: 200
