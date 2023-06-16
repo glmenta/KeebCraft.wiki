@@ -13,7 +13,7 @@
 ### * After clicking the "Create Keeb", the user is navigated to a blank form that allows the user to input data for their new build
 ### * On the Create a Keeb form, there should be a header of "Craft your Dream Keeb!" 
 ### * There should be a two different input types: a dropdown menu for existing parts in the app that a user can pick from for each part in their keeb.
-### * There should be sections for: case, size, keycaps, switches, stabilizers and pcb. These are the main input types that allow for a user to customize ### * what their keeb is going to be composed of.
+### * There should be sections for: case, size, keycaps, switches, stabilizers and pcb. These are the main input types that allow for a user to customize what their keeb is going to be composed of.
 ### * Below the parts section, there should be a small text area where a user can explain some details/description on their newly created build.
 ### * There should be a "Create Your Keeb" Button at the bottom of the form.
 ### * Any Validation messages must show at the top of each section when a user incorrectly submits data.
