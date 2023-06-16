@@ -3,8 +3,6 @@
 ## App Link
 LINK HERE
 
-## Database Schema Design
-
 ## API Documentation
 ***
 
