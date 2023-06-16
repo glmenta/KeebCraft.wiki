@@ -690,6 +690,8 @@ Deletes an existing Keeb Build
     ```json
     {
       "PartsByType": [
+         "id": 1,
+         "type": "",
         {
             "id": 1,
             "userId": 1,
