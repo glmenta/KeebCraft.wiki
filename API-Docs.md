@@ -6,8 +6,6 @@ LINK HERE
 ## Database Schema Design
 
 ## API Documentation
-
-
 ***
 
 ## USER AUTHENTICATION/AUTHORIZATION
