@@ -60,6 +60,10 @@
 ## Read
 
 ### * There should be a button named "Keeb Parts" in the user page that navigates a user to the parts section that contains their created parts.
+### * Pressing a created part from the parts section should open a modal that displays information for that keeb part such as its type, name and description.
+### * There should also be a section from the landing page called "Check out the Parts!" that navigates a user to a page that includes all the existing parts in the app.
+### * The user should be able to press a filter button that modifies the entire list of parts to that specific type of keeb part. Pressing the keeb part in that list should open a modal that shows information for that keeb part.
+### * The modal should include the part's type, name, and a description of what that part is.
 ### * There should be a grid tile list of all the existing parts that the user created with an image of the part, the part name, a description and also the part type.
 ### * Each part should also have an update and a delete button below their respective tile.
 
