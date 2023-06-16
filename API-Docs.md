@@ -207,3 +207,17 @@ user's information.
     ```
 
 ***
+## Keeb Builds
+
+### View all Keebs
+
+### View a Keeb by its Build ID
+
+### View all Keebs created by a User through User ID
+
+### Create new Keeb
+
+### Update a Keeb 
+
+### Delete a Keeb
+
