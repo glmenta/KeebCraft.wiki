@@ -346,7 +346,7 @@ user's information.
     }
     ```
 
-### View a Keeb by its keeb ID
+### View a Keeb by its Keeb ID
 
 - Request
   - Method: GET
@@ -486,7 +486,7 @@ Updates a keeb build specified by its build ID.
 - Request
 
   - Method: PUT
-  - URL: /api/keebs/:buildId
+  - URL: /api/keebs/:buildId/edit
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -598,3 +598,875 @@ Deletes an existing Keeb Build
     }
     ```
 
+---
+
+## Parts
+
+### View all Parts
+
+- Request
+  - Method: GET
+  - url: /api/parts
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "Parts": [
+        {
+            "id": 1,
+            "userId": 1,
+            "typeId": 1,
+            "name": "",
+            "description": "",
+        },
+            {
+          "id": 2,
+          "userId": 2,
+          "typeId": 2,
+          "name": "",
+          "description": "",
+        },
+      ]
+    }
+    ```
+
+### View Part Details by Part ID
+
+- Request
+  - Method: GET
+  - url: /api/parts/:partId
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        {
+            "id": 1,
+            "userId": 1,
+            "name": "",
+            "description": "",
+            "PartImage": {
+                "id": 1,
+                "img_url": ""
+            },
+                "PartType": {
+                "id": 1,
+                "type": ""
+            },
+        },
+    }
+    ```
+
+- Error response: Couldn't find a Part with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Part does not exist",
+      "statusCode": 404
+    }
+    ```
+
+### View all Parts by Type ID
+
+- Request
+  - Method: GET
+  - url: /api/parts/:partId
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "PartsByType": [
+        {
+            "id": 1,
+            "userId": 1,
+            "typeId": 1,
+            "name": "",
+            "description": "",
+        },
+            {
+          "id": 2,
+          "userId": 2,
+          "typeId": 1,
+          "name": "",
+          "description": "",
+        },
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Type with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Type is not valid",
+      "statusCode": 404
+    }
+    ```
+
+### View all Parts by Current User
+
+- Request
+  - Method: GET
+  - url: /api/parts/current
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "CurrParts": [
+        {
+            "id": 1,
+            "userId": 1,
+            "typeId": 1,
+            "name": "",
+            "description": "",
+        },
+                {
+            "id": 2,
+            "userId": 1,
+            "typeId": 2,
+            "name": "",
+            "description": "",
+        },
+                {
+            "id": 3,
+            "userId": 1,
+            "typeId": 3,
+            "name": "",
+            "description": "",
+        },
+      ]
+    }
+    ```
+
+### View all Parts by User ID
+
+- Request
+  - Method: GET
+  - url: /api/user/:userId/parts
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "UserParts": [
+        {
+            "id": 1,
+            "userId": 1,
+            "typeId": 1,
+            "name": "",
+            "description": "",
+        },
+                {
+            "id": 2,
+            "userId": 1,
+            "typeId": 2,
+            "name": "",
+            "description": "",
+        },
+                {
+            "id": 3,
+            "userId": 1,
+            "typeId": 3,
+            "name": "",
+            "description": "",
+        },
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "User couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a new Part
+
+Creates and returns a new Keeb Part
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/parts/new
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "typeId": 1,
+        "name": "",
+        "description": "",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "typeId": 1,
+        "name": "",
+        "description": "",
+        "createdAt": "",
+        "updatedAt": ""
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+### Update a Part
+
+Updates song specified by ID.
+
+- Require Authentication: true
+- Require proper authorization: Part must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/parts/:partId/edit
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "typeId": 1,
+        "name": "",
+        "description": "",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "typeId": 1,
+        "name": "",
+        "description": "",
+        "createdAt": "",
+        "updatedAt": ""
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+- Error response: Couldn't find a Part with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Part does not exist",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Part
+
+Deletes an existing Part
+
+- Require Authentication: true
+- Require proper authorization: Part must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/parts/:partId/delete
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Part with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Part does not exist",
+      "statusCode": 404
+    }
+    ```
+
+---
+
+## Comments
+
+### View all Comments by Current User
+
+- Request
+  - Method: GET
+  - url: /api/favorites/current
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "CurrentUserComments": [
+        {
+            "id": 1,
+            "buildId": 1,
+            "userId": 1,
+            "comment": "",
+            "createdAt": "",
+            "updatedAt": ""
+        },
+        {
+            "id": 2,
+            "buildId": 2,
+            "userId": 1,
+            "comment": "",
+            "createdAt": "",
+            "updatedAt": ""
+        },
+        {
+            "id": 3,
+            "buildId": 3,
+            "userId": 1,
+            "comment": "",
+            "createdAt": "",
+            "updatedAt": ""
+        },
+      ]
+    }
+    ```
+
+### View all Comments by Build ID
+
+Returns all comments with a specified Build id
+
+- Request
+  - Method: GET
+  - url: /api/keebs/:buildId/comments
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        "KeebComments":{[
+            {
+                "id":1,
+                "userId": 3,
+                "buildId": 1,
+                "comment":"",
+                "createdAt":,
+                "updatedAt":
+            },
+            {
+                "id":2,
+                "userId": 3,
+                "buildId": 1,
+                "comment":"",
+                "createdAt":,
+                "updatedAt":
+            }
+        ]}
+    }
+    ```
+
+### Create a new Comment
+
+Creates and returns a new comment for a keeb build
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/keebs/:buildId/comment/new
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "userId": 3,
+      "buildId": 1,
+      "comment": ""
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 3,
+      "buildId": 1,
+      "comment": "",
+      "createdAt": "",
+      "updatedAt": ""
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+### Delete a Comment
+
+Deletes an existing Comment
+
+- Require Authentication: true
+- Require proper authorization: Comment must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/keebs/:buildId/comments/:commentId/delete
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Keeb with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Keeb does not exist",
+      "statusCode": 404
+    }
+    ```
+
+- Error response: Couldn't find a comment with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Comment does not exist",
+      "statusCode": 404
+    }
+    ```
+
+---
+
+## Favorites
+
+### View all Favorites List by Current User
+
+- Request
+  - Method: GET
+  - url: /api/user/current/favorite
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        "CurrentUserFavorites": {
+            "FavoriteList1": {
+            "id": 1,
+            "name": "",
+            "createdAt": "",
+            "updatedAt": "",
+            "builds": [
+                {
+                "id": 1,
+                "buildId": 1,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                },
+                {
+                "id": 2,
+                "buildId": 2,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                }
+            ]
+            },
+            "FavoriteList2": {
+            "id": 2,
+            "name": "",
+            "createdAt": "",
+            "updatedAt": "",
+            "builds": [
+                {
+                "id": 1, //favorite Id
+                "buildId": 2, //the actual build Id
+                "userId": 2,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                },
+                {
+                "id": 2,
+                "buildId": 2,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                }
+            ]
+            }
+        }
+    }
+    ```
+
+### View all Favorites List by User Id
+
+- Request
+  - Method: GET
+  - url: /api/user/:userId/favorites
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        "UserFavorites": {
+            "FavoriteList1": {
+            "id": 1,
+            "name": "",
+            "createdAt": "",
+            "updatedAt": "",
+            "builds": [
+                {
+                "id": 1,
+                "buildId": 1,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                },
+                {
+                "id": 2,
+                "buildId": 2,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                }
+            ]
+            },
+            "FavoriteList2": {
+            "id": 2,
+            "name": "",
+            "createdAt": "",
+            "updatedAt": "",
+            "builds": [
+                {
+                "id": 1, //favorite Id
+                "buildId": 2, //the actual build Id
+                "userId": 2,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                },
+                {
+                "id": 2,
+                "buildId": 2,
+                "userId": 1,
+                "name": "",
+                "createdAt": "",
+                "updatedAt": ""
+                }
+            ]
+            }
+        }
+    }
+    ```
+
+- Error response: Couldn't find a user with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "User couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### View a Favorites List by its Favorites ID
+
+- Request
+  - Method: GET
+  - url: /api/favorites/:favoriteId
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+        "name": "",
+        "id": 1,
+        "createdAt": "",
+        "updatedAt": "",
+        "builds": [
+            {
+            "id": 1,
+            "buildId": 1,
+            "userId": 1,
+            "name": "",
+            "updatedAt": "",
+            "createdAt": "",
+            },
+            {
+            "id": 2,
+            "buildId": 2,
+            "userId": 1,
+            "name": "",
+            "createdAt": "",
+            "updatedAt": ""
+            }
+        ]
+    }
+    ```
+
+- Error response: Couldn't find a Favorites List with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Favorites List couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a new Favorites List
+
+Creates and returns a new Favorites List
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/favorites/new
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "name": "",
+        "builds": [
+            {
+            "id": 1,
+            "buildId": 1,
+            "userId": 1,
+            "name": "",
+            "updatedAt": "",
+            "createdAt": "",
+            },
+        ]
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "name": "",
+        "updatedAt": "",
+        "createdAt": "",
+        "builds": [
+            {
+            "id": 1,
+            "buildId": 1,
+            "userId": 1,
+            "name": "",
+            "updatedAt": "",
+            "createdAt": "",
+            },
+        ]
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {}
+    }
+    ```
+
+### Delete a Favorites List
+
+Deletes an existing Favorites List
+
+- Require Authentication: true
+- Require proper authorization: Favorites List must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/favorites/:favoritesId/delete
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Favorites List with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+      "message": "Favorites List couldn't be found",
+      "statusCode": 404
+    }
+    ```
