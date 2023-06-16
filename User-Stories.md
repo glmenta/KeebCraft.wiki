@@ -12,7 +12,7 @@
 ### * An authenticated user is required for a successful response
 ### * After clicking the "Create Keeb", the user is navigated to a blank form that allows the user to input data for their new build
 ### * On the Create a Keeb form, there should be a header of "Craft your Dream Keeb!" 
-### * There should be a two different input types: a dropdown menu for existing parts in the app that a user can pick from for each part in their keeb.
+### * There should be a dropdown menu for existing parts in the app that a user can pick from for each part in their keeb.
 ### * There should be sections for: case, size, keycaps, switches, stabilizers and pcb. These are the main input types that allow for a user to customize what their keeb is going to be composed of.
 ### * Below the parts section, there should be a small text area where a user can explain some details/description on their newly created build.
 ### * There should be a "Create Your Keeb" Button at the bottom of the form.
@@ -24,16 +24,22 @@
 
 ### * On the keeb build's detail page, there should be a section for a build img, build name, parts section that shows all the parts for that keyboard, the user's name that created the build, a description for that build and a comments section.
 ### * On the landing page, it should be a list of all the keeb builds in a grid that show all the builds in the app
+### * On the user page, there should be a section where a user can see their existing keeb builds in the database
 ### * Each build tile should have a picture of the keeb with the build name below it and the user/builder's username below that.
 ### * Clicking on the build tile should navigate a user to that build's detail page
 
 ## Update
 
-### *
+### * In the user page, there should be a builds section where it lists all the user's existing builds that they created. there should be an update button below each build tile that navigates a user to the update a keeb build page.
+### * The update form should be pre-populated with values existing from the selected build and the user can change the name, parts and dsecription for that build.
+### * When the user successfully updates their build after pressing the update button, they are automatically navigated to the updated build's page
+### * Any Validation messages must show at the top of each section when a user incorrectly submits data.
 
 ## Delete
 
-### *
+### * In the user page, there should be a delete button below a user owned build tile that opens a pop-up modal for deleting a build
+### * The pop-up modal should contain a title: "Delete your Keeb?", with a message "Are you sure you want to delete this keeb?" and a button with the text "Yes" and another button "No". Clicking "No" should close the modal.
+### * After a build is deleted, it should be removed from the keeb build list and also from the favorites if it was included in a favorites. No refresh should be needed to see changes in the build tiles. 
 
 # 2. Parts
 
