@@ -45,11 +45,22 @@
 
 ## Create
 
-### *
+### * A logged out user is not able to see the "Add Parts" button until they are authenticated by signing in.
+### * An authenticated user is required for a successful response
+### * A user that does not have existing parts should see a message of "You have not created any parts yet!" with a button with the text "Add Parts" below it. If the user does own existing parts, the initial message should not be visible.
+### * After clicking the "Add Parts", the user should see a pop-up modal that allows a user to add parts to the app
+### * On the Add Parts form, there should be a header of "Add A Part" 
+### * Below the main header, there should be a message "What type of part are you adding?"
+### * There should be a dropdown menu of all the available types of parts in the app and the user must choose a type to upload a new part
+### * There should be sections in the form that correspond to the name of the part, an image of the part, and a description for that part.
+### * Any Validation messages must show at the top of each section when a user incorrectly submits data.
+### * When a user successfully submits their part, the pop-up modal should close and they should see their newly created part in the parts list. Pressing the close button without submitting a part closes the modal.
+### * Navigating away and back to the pop-up modal resets any errors and clears all data entered, so it displays in the default state (no errors, empty inputs).
 
 ## Read
 
-### *
+### * There should be a button named "Keeb Parts" in the user page that navigates a user to the parts section that contains their created parts.
+### * There should be a grid tile list of all the existing parts that the user created with an image of the part, the part name, a description and also the part type.
 
 ## Update
 
