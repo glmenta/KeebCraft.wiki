@@ -209,6 +209,52 @@ user's information.
 ***
 ## Keeb Builds
 
+- Request
+  - Method: GET
+  - url: /api/songs
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Tpye: application/json
+  - Body:
+    ```json
+    {
+      "Songs": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "",
+          "artists": "",
+          "genre": "",
+          "description": "",
+          "audio_url": "",
+          "SongImage": {
+            "id": 1,
+            "img_url": ""
+          },
+          "SongCommentsCnt": 5,
+          "SongLikesCnt": 10
+        },
+        {
+          "id": 2,
+          "userId": 1,
+          "name": "",
+          "artists": "",
+          "genre": "",
+          "description": "",
+          "audio_url": "",
+          "SongImage": {
+            "id": 2,
+            "img_url": ""
+          },
+          "SongCommentsCnt": 5,
+          "SongLikesCnt": 10
+        }
+      ]
+    }
+    ```
+ 
 ### View all Keebs
 
 ### View a Keeb by its Build ID
