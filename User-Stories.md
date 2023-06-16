@@ -31,7 +31,7 @@
 ## Update
 
 ### * In the user page, there should be a builds section where it lists all the user's existing builds that they created. there should be an update button below each build tile that navigates a user to the update a keeb build page.
-### * The update form should be pre-populated with values existing from the selected build and the user can change the name, parts and dsecription for that build.
+### * The update form should be pre-populated with values existing from the selected build and the user can change the name, parts and description for that build.
 ### * When the user successfully updates their build after pressing the update button, they are automatically navigated to the updated build's page
 ### * Any Validation messages must show at the top of each section when a user incorrectly submits data.
 
